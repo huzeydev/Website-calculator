@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            background-color: purple;
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #calc {
+            background: white;
+            padding: 20px;
+            width: 220px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        #display {
+            width: 200px;
+            height: 40px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 45px;
+            height: 40px;
+            margin: 3px;
+            font-size: 18px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #clearBtn {
+            background-color: red;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="calc">
+    <input id="display" type="text" disabled>
+
+    <br>
+
+    <button onclick="pressNum('7')">7</button>
+    <button onclick="pressNum('8')">8</button>
+    <button onclick="pressNum('9')">9</button>
+    <button onclick="pressNum('/')">/</button>
+
+    <br>
+
+    <button onclick="pressNum('4')">4</button>
+    <button onclick="pressNum('5')">5</button>
+    <button onclick="pressNum('6')">6</button>
+    <button onclick="pressNum('*')">*</button>
+
+    <br>
+
+    <button onclick="pressNum('1')">1</button>
+    <button onclick="pressNum('2')">2</button>
+    <button onclick="pressNum('3')">3</button>
+    <button onclick="pressNum('-')">-</button>
+
+    <br>
+
+    <button onclick="pressNum('0')">0</button>
+    <button onclick="pressNum('.')">.</button>
+    <button onclick="calculate()">=</button>
+    <button onclick="pressNum('+')">+</button>
+
+    <br>
+
+    <button id="clearBtn" onclick="clearDisplay()">C</button>
+</div>
+
+<script>
+    function pressNum(num) {
+        document.getElementById("display").value += num;
+    }
+
+    function calculate() {
+        let result = eval(document.getElementById("display").value);
+        document.getElementById("display").value = result;
+    }
+
+    function clearDisplay() {
+        document.getElementById("display").value = "";
+    }
+</script>
+
+</body>
+</html>
